@@ -1,0 +1,84 @@
+Zenox Discord Bot — Privacy Policy
+Last Updated: December 14, 2026
+Bot Name: Zenox
+Data Controller: [Your Name/Handle] — operator of the bot instance
+Contact: [Your Discord/Email]
+TL;DR: Zenox collects no personal data. No user messages, IDs, or behavioral data leave your server or are stored persistently. All configuration lives locally on the host machine.
+1. Summary
+Zenox is a self-hosted moderation bot. It processes messages transiently in memory to check against admin-configured blacklists. Nothing is logged, uploaded, or shared with the developer or any third party.
+
+2. Data We Process
+Transient Processing (In-Memory Only, Not Stored)
+Data	Source	Purpose	Retention
+Message content	Discord gateway	Check against blacklist + mention detection	Milliseconds — discarded after check
+Message author ID	Discord gateway	Check mod role exemption, apply timeout	Milliseconds — discarded after action
+Mentioned users/roles	Discord gateway	Determine if trigger conditions met	Milliseconds — discarded after check
+Channel ID	Discord gateway	Route log embed, apply timeout	Milliseconds — discarded after action
+None of the above is written to disk, logged, or transmitted anywhere.
+
+Persistent Configuration (Stored in Local JSON Files)
+File	Contents	Who Controls It
+config.json	Bot token, prefix, mod role IDs, timeout duration, toggles, log channel ID	Server admins via bot commands
+blacklist.json	Words, phrases, regex patterns	Server admins via bot commands
+Access: Only the person hosting the bot (file system access) and server admins (via commands) can view/modify these files.
+
+Data We Do NOT Collect
+❌ Message history or logs (unless you configure a log channel — then Discord stores it, not us)
+❌ User profiles, avatars, emails, or personal info
+❌ Behavioral tracking, analytics, or profiling
+❌ IP addresses, device info, or location data
+❌ Anything sent to third parties, external APIs, or the developer
+3. Data Flow
+
+Discord Gateway → Bot Process (RAM)
+                     │
+                     ├── Blacklist check → Match? + Mention? → Action (delete/timeout)
+                     │                              │
+                     │                              └─→ Discord API (action only)
+                     │
+                     └── Config/Blacklist files (local disk) ← Admin commands
+        
+No external network calls except to Discord's API.
+
+4. Legal Basis (GDPR/UK GDPR)
+Since Zenox processes no personal data persistently, and transient processing is:
+
+Necessary for legitimate interests (automated moderation per server admin configuration)
+Minimal (only messages with mentions + blacklist matches)
+User-controlled (server admins configure all triggers)
+If you are a data controller for your server, you should document this bot in your server's processing records and ensure members are informed (e.g., #rules channel mention).
+
+5. Data Subject Rights
+Since we store no personal data, there is nothing to access, rectify, erase, restrict, port, or object to.
+
+Timeouts & message deletions are Discord-native actions — appeal via your server's mod team, not the bot developer.
+
+6. Children's Privacy
+Zenox does not knowingly process data of users under 13 (Discord's minimum age). Server admins are responsible for their community's compliance.
+
+7. Security
+Bot token stored in config.json — keep this file secret
+Run on a trusted machine; restrict file system access
+Rotate token immediately if exposed: Developer Portal → Bot → Reset Token
+No encryption at rest (local files) — host machine security is your responsibility
+8. Third-Party Services
+None. Zenox connects only to gateway.discord.gg and discord.com/api.
+
+9. Data Retention & Deletion
+Data	Retention	Deletion Method
+Transient message data	Milliseconds	Automatic (GC)
+Config/Blacklist JSON	Until admin removes	!blclear / edit config.json / delete files
+Bot token	Until rotated	Discord Developer Portal
+To fully remove all data: kick bot → delete config.json and blacklist.json.
+
+10. Changes to This Policy
+Updates posted to this file. Material changes: bump version/date, announce in support channels if applicable.
+
+11. Contact
+Data Protection / Privacy Inquiries:
+
+Discord: [Your Discord Tag]
+Email: [Your Email]
+This policy covers the self-hosted Zenox bot code. If you use a hosted instance provided by someone else, their policies apply — ask them.
+
+Terms of Service

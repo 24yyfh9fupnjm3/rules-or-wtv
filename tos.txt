@@ -1,0 +1,60 @@
+Zenox Discord Bot — Terms of Service
+Last Updated: December 14, 2026
+Bot Name: Zenox
+Developer: [Your Name/Handle]
+Contact: [Your Discord/Email]
+1. Acceptance of Terms
+By adding Zenox to your Discord server ("Server") and using its features, you ("User," "Server Owner," or "Administrator") agree to these Terms of Service. If you do not agree, remove the bot immediately.
+
+2. Bot Functionality
+Zenox provides moderation utilities including:
+
+Automated detection and removal of messages containing blacklisted words/phrases when combined with user/role/@everyone mentions
+Configurable timeout durations for violations
+Mod role exemption system
+Audit logging to designated channels
+Customizable blacklist (words, phrases, regex patterns)
+The bot operates only on messages that both match the blacklist and contain a mention. Messages without mentions are ignored.
+
+3. Data Collection & Storage
+Data We Store (Persisted Locally on Host Machine)
+Data Type	Purpose	Retention
+Blacklist entries (words, phrases, regex)	Core functionality	Until removed by admin
+Mod role IDs	Exemption logic	Until removed by admin
+Server configuration (prefix, timeout, toggles, log channel)	Bot settings	Until changed
+Bot token	Authentication	Permanent (required to run)
+Data We Do NOT Collect
+❌ User message content (beyond transient processing)
+❌ User IDs (except in audit logs you configure)
+❌ Personal information
+❌ Message history
+❌ Analytics, metrics, or telemetry
+❌ Nothing is sent to external servers, databases, or third parties
+All data remains entirely on the machine hosting the bot. The developer has zero access to your server's data unless you self-host and share logs voluntarily.
+
+4. User Responsibilities
+Configure responsibly — Blacklist entries should comply with Discord's Community Guidelines and your server's rules
+Mod role management — Only assign mod roles to trusted individuals
+Legal compliance — Ensure your server's use of automated moderation complies with applicable laws (e.g., GDPR, CCPA if applicable)
+Token security — Never share your bot token. Rotate it immediately if compromised
+Transparency — Inform your server members that automated moderation is active
+5. Limitations & Disclaimers
+No guarantee of perfection — False positives/negatives may occur. Regex patterns especially can behave unexpectedly
+No warranty — Provided "as is" without warranty of any kind
+No liability — Developer not responsible for improper timeouts, misconfigured blacklists, downtime, data loss, or any damages arising from use
+Discord API limits — Bot subject to Discord's rate limits and ToS
+6. Modification of Terms
+These terms may be updated. Continued use after changes constitutes acceptance. Major changes will be announced in the bot's support server (if applicable) or via GitHub releases.
+
+7. Termination
+You may stop using Zenox at any time by removing it from your server. The developer reserves the right to disable the bot (if hosted centrally) or revoke access to future updates for violations of these terms.
+
+8. Governing Law
+These terms governed by the laws of [Your Jurisdiction], without regard to conflict of law principles.
+
+9. Contact
+Questions, concerns, or reports:
+
+Discord: [Your Discord Tag]
+Email: [Your Email]
+GitHub: [Repository URL if applicable]
